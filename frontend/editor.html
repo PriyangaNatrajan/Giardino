@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Giardino — Editor</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@600&family=Patrick+Hand&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="editor.css">
+
+  <!-- Fabric.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar-left">
+    <div class="left-head">
+      <h1>Notes</h1>
+      <button id="newNoteBtn" class="btn primary">New</button>
+    </div>
+
+    <div class="notes-controls">
+      <input type="text" id="searchInput" placeholder="Search notes…">
+    </div>
+
+    <div id="notesList" class="notes-list"></div>
+  </div>
+
+  <!-- CENTER EDITOR AREA -->
+  <div class="editor-area">
+
+    <div class="editor-topbar">
+
+      <input id="noteTitle" class="note-title" placeholder="Untitled Note">
+
+      <select id="fontSelect" class="tb-item">
+        <option value="Inter">Inter</option>
+        <option value="Playfair Display">Playfair</option>
+        <option value="Patrick Hand">Patrick Hand</option>
+        <option value="Shadows Into Light">Shadows</option>
+      </select>
+
+      <select id="fontSizeSelect" class="tb-item">
+        <option>16</option><option>18</option>
+        <option>20</option><option>22</option>
+        <option>24</option><option>28</option>
+        <option>32</option><option>36</option>
+      </select>
+
+      <input type="color" id="colorPicker" class="tb-item" value="#000000">
+
+      <button id="saveNoteBtn" class="btn primary">Save</button>
+    </div>
+
+    <div class="toolbar">
+      <button id="addTextBtn" class="tb-btn">Text</button>
+      <button id="addImageBtn" class="tb-btn">Image</button>
+
+      <button id="undoBtn" class="tb-btn small">↺</button>
+      <button id="redoBtn" class="tb-btn small">↻</button>
+
+      <button id="clearBtn" class="tb-btn danger">Clear Page</button>
+
+      <input type="file" id="imageInput" accept="image/*" style="display:none">
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="fabricCanvas"></canvas>
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="sidebar-right">
+    <h3>Stickers</h3>
+    <div id="stickerPalette" class="stickers">
+      <img class="sticker" src="assets/stickers/lemon1.png">
+      <img class="sticker" src="assets/stickers/lemon2.png">
+      <img class="sticker" src="assets/stickers/flower1.png">
+      <img class="sticker" src="assets/stickers/flower2.png">
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+:root {
+  --bg:#1B1F3B;
+  --panel:#242845;
+  --accent:#D57A66;
+  --paper:#FFF4E6;
+  --text:#F2F2F2;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  font-family:Inter, sans-serif;
+  height:100vh;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:260px 1fr 300px;
+  height:100vh;
+  gap:12px;
+}
+
+.sidebar-left,
+.sidebar-right {
+  background:var(--panel);
+  padding:16px;
+  color:var(--text);
+}
+
+.left-head h1 {
+  font-family:"Playfair Display";
+  margin:0;
+  color:#f7e709;
+}
+
+.btn {
+  padding:7px 14px;
+  border-radius:6px;
+  border:none;
+  cursor:pointer;
+}
+
+.btn.primary {
+  background:var(--accent);
+  color:white;
+}
+
+.notes-list {
+  margin-top:12px;
+}
+
+.note-row {
+  background:#32385b;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:8px;
+  cursor:pointer;
+}
+
+.editor-area {
+  padding:16px;
+  overflow:hidden;
+  color:var(--text);
+}
+
+.editor-topbar {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.note-title {
+  flex:1;
+  padding:10px;
+  background:#303558;
+  border:none;
+  border-radius:6px;
+  color:white;
+  font-size:20px;
+}
+
+.toolbar {
+  background:#2a2f4d;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:12px;
+  display:flex;
+  gap:10px;
+}
+
+.tb-item,
+.tb-btn {
+  padding:6px 10px;
+  border-radius:6px;
+  border:none;
+}
+
+.tb-btn {
+  background:#eee0d3;
+  cursor:pointer;
+}
+
+.tb-btn:hover {
+  background:#e5d3c3;
+}
+
+.tb-btn.danger {
+  background:#ffb8b8;
+}
+
+.canvas-wrapper {
+  flex:1;
+  overflow-y:auto;
+  display:flex;
+  justify-content:center;
+}
+
+#fabricCanvas {
+  background:var(--paper);
+  border-radius:12px;
+  border:2px solid #00000010;
+  margin-top:10px;
+}
+
+/* stickers */
+.sticker {
+  width:70px;
+  height:70px;
+  cursor:pointer;
+  border-radius:8px;
+}

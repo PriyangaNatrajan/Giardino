@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Giardino — Scrapbook</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Fabric.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+
+  <!-- vis-network for future graph (kept) -->
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- LEFT: notes list -->
+    <aside class="sidebar-left">
+      <header class="left-head">
+        <h1>Giardino</h1>
+        <button id="newNoteBtn" class="btn primary">+ New</button>
+      </header>
+
+      <div class="notes-controls">
+        <input id="searchInput" placeholder="Search notes..." />
+      </div>
+
+      <div id="notesList" class="notes-list"></div>
+    </aside>
+
+    <!-- CENTER: fixed A4 scrapbook editor -->
+    <main class="editor-area">
+      <div class="editor-topbar">
+        <input id="noteTitle" class="note-title" placeholder="Untitled scrapbook page" />
+        <div class="editor-actions">
+          <button id="addTextBtn" class="btn">Add Text</button>
+          <button id="addImageBtn" class="btn">Add Image</button>
+          <button id="addStickerBtn" class="btn">Sticker</button>
+          <button id="undoBtn" class="btn">Undo</button>
+          <button id="redoBtn" class="btn">Redo</button>
+          <button id="clearBtn" class="btn danger">Clear</button>
+          <button id="saveNoteBtn" class="btn primary">Save</button>
+        </div>
+      </div>
+
+      <div class="page-wrap">
+        <!-- A4 page -->
+        <div id="page" class="page">
+          <canvas id="fabricCanvas" width="794" height="1123"></canvas>
+        </div>
+      </div>
+
+      <!-- hidden file inputs -->
+      <input type="file" id="imageInput" accept="image/*" style="display:none" />
+      <input type="file" id="iconInput" accept="image/*" style="display:none" />
+    </main>
+
+    <!-- RIGHT: sample stickers + graph placeholder -->
+    <aside class="sidebar-right">
+      <h3>Stickers & Icons</h3>
+      <div class="stickers" id="stickerPalette">
+        <!-- small set of built-in stickers (you can replace with your assets) -->
+        <img class="sticker" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect rx='12' width='64' height='64' fill='%23D57A66'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='24' fill='white'>🍋</text></svg>"/>
+        <img class="sticker" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect rx='12' width='64' height='64' fill='%23556B2F'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='24' fill='white'>🌿</text></svg>"/>
+        <img class="sticker" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect rx='12' width='64' height='64' fill='%23FFF4E6'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='20' fill='%231B1F3B'>✉️</text></svg>"/>
+      </div>
+
+      <hr/>
+      <h4>Graph (Preview)</h4>
+      <div id="graphView" class="graph-container"></div>
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

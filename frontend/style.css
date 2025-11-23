@@ -1,0 +1,79 @@
+/* Southern Italy, vintage A4 scrapbook look */
+:root{
+  --bg:#1B1F3B;
+  --panel:#2B2F52;
+  --accent:#D57A66;
+  --olive:#556B2F;
+  --lemon:#f7e709;
+  --paper:#FFF4E6;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, sans-serif;
+  background:var(--bg);
+  color:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  height:100vh;
+}
+
+/* layout */
+.layout{display:grid; grid-template-columns:260px 1fr 320px; height:100vh; gap:14px}
+
+/* left sidebar */
+.sidebar-left{
+  background:var(--panel);
+  padding:18px;
+  overflow:auto;
+  border-right:1px solid rgba(255,255,255,0.03);
+}
+.left-head{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.left-head h1{font-family:"Playfair Display"; color:var(--lemon); margin:0}
+.btn{padding:8px 10px;border-radius:6px;border:none;cursor:pointer;background:transparent;color:var(--paper)}
+.btn.primary{background:var(--accent); color:white}
+.btn.danger{background:#8B3A3A;color:white}
+.notes-controls input{width:100%;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--paper)}
+.notes-list{margin-top:12px}
+.note-row{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;background:#34385a;margin-bottom:8px;cursor:pointer}
+.note-row:hover{background:#3f4370}
+.note-thumb{width:46px;height:46px;border-radius:6px;background:#fff;overflow:hidden;flex:0 0 46px}
+.note-meta{flex:1}
+.note-title{font-weight:600;color:var(--paper)}
+.note-time{font-size:12px;opacity:0.8}
+
+/* center editor */
+.editor-area{display:flex;flex-direction:column;padding:18px;overflow:auto}
+.editor-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.note-title{font-family:"Playfair Display"; font-size:20px;padding:8px;border:none;background:transparent;color:var(--paper);width:60%}
+.editor-actions{display:flex;gap:6px;align-items:center}
+.page-wrap{display:flex;justify-content:center;align-items:flex-start}
+.page{
+  width:840px; /* A4 with some border */
+  height:1200px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600"><rect width="100%" height="100%" fill="%23FFF4E6"/><g opacity="0.04"><rect x="60" y="60" width="1080" height="1500" fill="%23000000"/></g></svg>');
+  border-radius:10px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+#fabricCanvas{background:transparent;border:1px solid rgba(0,0,0,0.04);}
+
+/* right sidebar */
+.sidebar-right{background:var(--panel);padding:18px;overflow:auto;border-left:1px solid rgba(255,255,255,0.03)}
+.stickers{display:flex;gap:10px;flex-wrap:wrap}
+.sticker{width:64px;height:64px;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.sticker:hover{transform:scale(1.05);border-color:rgba(255,255,255,0.06)}
+
+.graph-container{height:350px;background:transparent;border-radius:8px;margin-top:8px}
+
+/* responsive */
+@media (max-width:1000px){
+  .layout{grid-template-columns:200px 1fr}
+  .sidebar-right{display:none}
+}

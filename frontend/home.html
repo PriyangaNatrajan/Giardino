@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Giardino — Home</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <div class="home-bg">
+    <div class="welcome-card">
+      <h1>Welcome, <span id="welcomeName">Guest</span></h1>
+      <p class="sub">A quiet place to plant your notes.</p>
+
+      <div class="home-actions">
+        <button id="enterGardenBtn" class="btn">Enter Garden</button>
+        <button id="openLoginBtn" class="btn outline">Login / Register</button>
+      </div>
+
+      <div id="profileBox" class="profile-box hidden">
+        <div id="profileName"></div>
+        <div id="profileEmail"></div>
+        <button id="logoutBtn" class="btn">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- login modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="authTitle">Login</h3>
+
+      <input id="authName" placeholder="Name (for register)" style="display:none" />
+      <input id="authEmail" placeholder="Email" />
+      <input id="authPassword" placeholder="Password" type="password" />
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button id="authSubmit" class="btn">Submit</button>
+        <button id="authToggle" class="btn outline">Switch to Register</button>
+      </div>
+      <button id="closeAuth" class="btn outline" style="margin-top:8px">Close</button>
+    </div>
+  </div>
+
+  <script src="home.js"></script>
+</body>
+</html>
